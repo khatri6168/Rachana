@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
+  /* Light theme in the Rachana logo colours */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #16324a;
+  /* Deep blues (never black) for headings, footer and photo overlays */
+  --ink: #0d3b5c;
+  --ink-deep: #092c46;
+  --ink-soft: #124e75;
+  /* Logo sky blue */
+  --accent: #1799d6;
+  --accent-dark: #0f7ab0;
+  /* Light section backgrounds */
+  --paper: #f2f8fc;
+  --line: #d9e7f1;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Blue gradient text on light backgrounds */
+.text-brand-gradient {
+  background: linear-gradient(100deg, #0f7ab0 0%, #1799d6 45%, #39b6ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Light-blue gradient text on deep-blue backgrounds */
+.text-brand-gradient-light {
+  background: linear-gradient(100deg, #9fdcff 0%, #5fc4f5 50%, #d9f2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Huge outlined marquee typography (light sections) */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgb(23 153 214 / 0.35);
+  color: transparent;
+}
+
+/* Scroll-reveal animation, driven by the Reveal component (inner pages) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Entrance for page-hero text */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Marquee strips */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee-fast {
+  animation: marquee 55s linear infinite;
+}
+
+/* Soft pulsing glow */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+.animate-glow {
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-marquee,
+  .animate-marquee-fast,
+  .animate-glow {
+    animation: none;
+  }
 }
